@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谢冰莹 · 个人作品集</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+SC:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #F0EDE8;
+  --bg-dark:    #E4E0D8;
+  --bg-white:   #FAFAF7;
+  --navy:       #1E2D5A;
+  --navy-dark:  #141f3e;
+  --navy-mid:   #2e4480;
+  --navy-light: #4a65a8;
+  --gold:       #C4962A;
+  --gold-light: #E0B84A;
+  --gold-pale:  #F2DFA0;
+  --text-on-dark:      #EDE9E1;
+  --text-on-dark-sub:  #B8C4D8;
+  --text-on-dark-muted:#7A8FAD;
+  --text-on-light:     #1E2D5A;
+  --text-on-light-sub: #3D4F7A;
+  --text-on-light-muted: #6070A0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--navy); font-family:'Noto Serif SC',serif; font-weight:300; line-height:1.8; cursor:none; }
+
+/* Cursor */
+.cursor { width:9px;height:9px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%); }
+.cursor-ring { width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,border-color 0.2s;opacity:0.6; }
+
+/* Noise */
+body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:9990; }
+
+/* NAV */
+nav { position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(240,237,232,0.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(30,45,90,0.1);transition:box-shadow 0.3s; }
+nav.scrolled { box-shadow:0 2px 24px rgba(30,45,90,0.1); }
+.nav-name { font-family:'Noto Serif SC',serif;font-size:15px;font-weight:600;color:var(--navy);letter-spacing:0.12em; }
+.nav-links { display:flex;gap:28px;list-style:none; }
+.nav-links a { font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-on-light-sub);text-decoration:none;text-transform:uppercase;transition:color 0.3s; }
+.nav-links a:hover { color:var(--gold); }
+
+/* HERO */
+.hero { min-height:30vh;background:var(--navy-dark);display:grid;grid-template-columns:1.1fr 1fr;position:relative;overflow:hidden; }
+.hero::after { content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-50deg,transparent,transparent 60px,rgba(196,150,42,0.04) 60px,rgba(196,150,42,0.04) 61px);pointer-events:none; }
+.hero-left { display:flex;flex-direction:column;justify-content:flex-end;padding:80px 64px 40px;position:relative;z-index:2; }
+.hero-eyebrow { font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--gold-light);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp 0.7s 0.3s forwards; }
+.hero-name { font-family:'Playfair Display',serif;font-size:clamp(54px,6vw,92px);font-weight:700;line-height:1.0;color:var(--text-on-dark);letter-spacing:-0.02em;opacity:0;animation:fadeUp 0.7s 0.5s forwards; }
+.hero-name-en { font-family:'Playfair Display',serif;font-size:clamp(18px,2.2vw,28px);font-style:italic;font-weight:400;color:var(--gold);margin-top:10px;opacity:0;animation:fadeUp 0.7s 0.65s forwards; }
+.hero-divider { width:60px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:36px 0;opacity:0;animation:fadeIn 0.7s 0.8s forwards; }
+.hero-tags { display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fadeUp 0.7s 0.9s forwards; }
+.hero-tag { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--text-on-dark-sub);border:1px solid rgba(196,150,42,0.35);padding:5px 15px; }
+.hero-contact { margin-top:44px;opacity:0;animation:fadeUp 0.7s 1.05s forwards; }
+.hero-contact-item { font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-dark-sub);letter-spacing:0.05em;margin-bottom:8px;display:flex;align-items:center;gap:10px; }
+.hero-contact-item .label { color:var(--text-on-dark-muted); }
+.hero-right { background:var(--navy);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end; }
+.hero-bg-text { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:clamp(80px,13vw,180px);font-weight:700;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(196,150,42,0.18);white-space:nowrap;user-select:none;pointer-events:none;opacity:0;animation:fadeIn 1.5s 1.3s forwards; }
+.hero-stats { padding:0 48px 72px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;opacity:0;animation:fadeUp 0.7s 1.1s forwards; }
+.hero-stat { background:rgba(20,31,62,0.6);border:1px solid rgba(196,150,42,0.2);padding:24px 20px; }
+.hero-stat-num { font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--gold);line-height:1; }
+.hero-stat-label { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--text-on-dark-sub);margin-top:6px;text-transform:uppercase; }
+
+/* SECTION BASE */
+.section { padding:60px 60px 100px;opacity:1;transform:translateY(22px);transition:opacity 0.75s,transform 0.75s; }
+.section.visible { opacity:1;transform:translateY(0); }
+.section-label { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:14px; }
+.section-label::before { content:'';display:block;width:28px;height:1px;background:var(--gold); }
+.section-title { font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);font-weight:700;color:#0D1B3E;line-height:1.1;letter-spacing:-0.01em;margin-bottom:56px; }
+.skillmap .section-title, .portfolio .section-title, .practice .section-title { color:#EDE9E1 !important; }
+.xhs .section-title, .experience .section-title { color:#0D1B3E !important; }
+
+/* ABOUT */
+.about { background:var(--bg); }
+.about-grid { display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:start; }
+.about-text p { font-size:15px;color:var(--text-on-light-sub);line-height:2.1;margin-bottom:20px; }
+.about-text strong { color:var(--navy);font-weight:600; }
+.about-skills { display:grid;grid-template-columns:1fr 1fr;gap:2px; }
+.skill-card { background:var(--navy);padding:26px 28px;transition:background 0.3s; }
+.skill-card:nth-child(even) { background:var(--navy-mid); }
+.skill-card:hover { background:var(--navy-dark); }
+.skill-icon { font-size:18px;margin-bottom:10px; }
+.skill-name { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--gold-light);text-transform:uppercase;margin-bottom:6px; }
+.skill-desc { font-size:12px;color:var(--text-on-dark-sub);line-height:1.7; }
+
+/* PORTFOLIO */
+.portfolio { background:var(--navy-dark); }
+.portfolio .section-label { color:var(--gold-light); }
+.portfolio .section-label::before { background:var(--gold-light); }
+.portfolio-tabs { display:flex;gap:2px;margin-bottom:44px; }
+.portfolio-tab { font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-on-dark-muted);text-transform:uppercase;padding:12px 28px;background:rgba(30,45,90,0.5);border:1px solid rgba(196,150,42,0.2);cursor:pointer;transition:all 0.3s; }
+.portfolio-tab:hover { color:var(--text-on-dark);border-color:rgba(196,150,42,0.5); }
+.portfolio-tab.active { background:var(--gold);color:var(--navy-dark);border-color:var(--gold);font-weight:500; }
+.portfolio-panel { display:none; }
+.portfolio-panel.active { display:block; }
+.panel-desc { font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-dark-muted);letter-spacing:0.1em;margin-bottom:28px; }
+
+.gallery-scroll-wrap { overflow-x:auto;padding-bottom:16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(30,45,90,0.4); }
+.gallery-scroll-wrap::-webkit-scrollbar { height:2px; }
+.gallery-scroll-wrap::-webkit-scrollbar-thumb { background:var(--gold); }
+.gallery-row { display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:280px;gap:10px;width:max-content; }
+.gallery-item { overflow:hidden;position:relative;cursor:pointer;border:1px solid rgba(196,150,42,0.15);transition:border-color 0.3s; }
+.gallery-item:hover { border-color:var(--gold); }
+.gallery-item img { width:100%;height:auto;display:block;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1),filter 0.3s;filter:saturate(0.88) brightness(0.97); }
+.gallery-item:hover img { transform:scale(1.04);filter:saturate(1.1) brightness(1.0); }
+.gallery-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(20,31,62,0.82),transparent 55%);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:10px 12px; }
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.gallery-overlay span { font-size:12px;color:var(--text-on-dark);font-family:'Noto Serif SC',serif; }
+
+/* Focus Carousel */
+.focus-carousel-wrap { position:relative;overflow:hidden;padding:28px 0; }
+.focus-carousel { display:flex;gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 calc(50% - 130px);align-items:center;cursor:grab; }
+.focus-carousel::-webkit-scrollbar { display:none; }
+.fc-item { flex-shrink:0;cursor:pointer;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1),opacity 0.4s;border:1px solid rgba(196,150,42,0.15);overflow:hidden;opacity:0.45;transform:scale(0.78); }
+.fc-item img { display:block;width:100%;height:auto; }
+.fc-item.poster-fc { width:200px; }
+.fc-item.photo-fc { width:260px; }
+
+/* Skill map */
+.skillmap { background:var(--navy-dark);padding-bottom:80px; }
+.skillmap .section-label { color:var(--gold-light); }
+.skillmap .section-label::before { background:var(--gold-light); }
+.skillmap .section-title { color:var(--text-on-dark); }
+.skillmap-grid { display:flex;flex-direction:column;gap:8px; }
+.skillmap-row { display:grid;grid-template-columns:1fr 52px 1fr;gap:0;align-items:center; }
+.skillmap-col-header { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text-on-dark-muted);text-transform:uppercase;padding:0 14px 12px;border-bottom:1px solid rgba(196,150,42,0.2);margin-bottom:8px;display:grid;grid-template-columns:1fr 52px 1fr;gap:0; }
+.skillmap-col-header .hdr-mid { display:flex;align-items:center;justify-content:center; }
+.skill-l { background:rgba(240,237,232,0.06);border:1px solid rgba(196,150,42,0.15);border-radius:10px;padding:12px 16px; }
+.skill-l-title { font-size:13px;font-weight:600;color:var(--text-on-dark);margin-bottom:2px; }
+.skill-l-sub { font-size:12px;color:var(--text-on-dark-muted); }
+.skill-r { background:rgba(30,45,90,0.5);border:1px solid rgba(196,150,42,0.2);border-radius:10px;padding:12px 16px; }
+.skill-r-title { font-size:13px;font-weight:600;color:var(--gold-light);margin-bottom:2px; }
+.skill-r-sub { font-size:12px;color:var(--text-on-dark-sub); }
+.skillmap-mid-cell { display:flex;align-items:center;justify-content:center; }
+.skillmap-arrow { width:26px;height:26px;border-radius:50%;border:1px solid rgba(196,150,42,0.3);background:rgba(196,150,42,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold); }
+
+/* XHS redesign */
+.xhs-accounts-new { display:grid;grid-template-columns:repeat(3,1fr);gap:2px; }
+.xhs-acc { background:var(--navy);border:1px solid rgba(196,150,42,0.15);overflow:hidden; }
+.xhs-acc-header { padding:22px 26px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s; }
+.xhs-acc-header:hover { background:var(--navy-dark); }
+.xhs-acc-name { font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text-on-dark); }
+.xhs-acc-bio { font-family:'DM Mono',monospace;font-size:10px;color:var(--text-on-dark-muted);letter-spacing:0.08em;margin-top:3px; }
+.xhs-acc-toggle { width:22px;height:22px;border:1px solid rgba(196,150,42,0.3);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text-on-dark-muted);transition:transform 0.4s,background 0.3s,color 0.3s;flex-shrink:0; }
+.xhs-acc.open .xhs-acc-toggle { transform:rotate(45deg);background:var(--gold);color:var(--navy-dark);border-color:var(--gold); }
+.xhs-acc-body { max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
+.xhs-acc.open .xhs-acc-body { max-height:800px; }
+.xhs-acc-inner { border-top:1px solid rgba(196,150,42,0.15);padding:20px 26px; }
+.xhs-post-cards { display:flex;flex-direction:column;gap:10px; }
+.xhs-post-card { background:rgba(240,237,232,0.05);border:1px solid rgba(196,150,42,0.12);border-radius:8px;padding:14px 16px; }
+.xhs-post-card-title { font-size:13px;font-weight:600;color:var(--text-on-dark);margin-bottom:10px;line-height:1.5; }
+.xhs-post-card-metrics { display:flex;gap:20px;align-items:center;flex-wrap:wrap; }
+.xhs-m { display:flex;flex-direction:column;gap:2px; }
+.xhs-m-val { font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);line-height:1; }
+.xhs-m-key { font-family:'DM Mono',monospace;font-size:10px;color:var(--text-on-dark-muted);letter-spacing:0.08em;text-transform:uppercase; }
+.xhs-src-btn { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:var(--text-on-dark-muted);border:1px solid rgba(196,150,42,0.25);background:transparent;padding:5px 12px;cursor:pointer;margin-left:auto;transition:border-color 0.2s,color 0.2s; }
+.xhs-src-btn:hover { border-color:var(--gold);color:var(--gold); }
+
+/* Account card 3D flip */
+.xhs-acc-flip-wrap { perspective:1000px; }
+.xhs-acc-flipper { position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.xhs-acc-flipper.flipped { transform:rotateY(180deg); }
+.xhs-acc-flip-front,
+.xhs-acc-flip-back { backface-visibility:hidden;-webkit-backface-visibility:hidden; }
+.xhs-acc-flip-front { position:relative; }
+.xhs-acc-flip-back { position:absolute;inset:0;transform:rotateY(180deg);background:var(--navy-dark);border:1px solid rgba(196,150,42,0.3);overflow:hidden; }
+.xhs-acc-flip-back img { width:100%;height:100%;display:block;object-fit:cover;object-position:top; }
+.xhs-acc-flip-back-bar { position:absolute;top:8px;right:10px; }
+.xhs-acc-flip-label { display:none; }
+.xhs-acc-flip-back-btn { font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);border:1px solid rgba(196,150,42,0.5);background:rgba(14,22,48,0.7);width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,border-color 0.2s;padding:0;line-height:1; }
+.xhs-acc-flip-back-btn:hover { background:rgba(196,150,42,0.25);border-color:var(--gold); }
+.acc-verify-btn { font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--gold);border:1px solid rgba(196,150,42,0.35);background:rgba(196,150,42,0.08);padding:3px 10px;cursor:pointer;transition:background 0.2s,border-color 0.2s;flex-shrink:0; }
+.acc-verify-btn:hover { background:rgba(196,150,42,0.22);border-color:var(--gold); }
+
+/* XHS */
+.xhs { background:var(--bg-dark); }
+.xhs-intro { font-size:15px;color:var(--text-on-light-sub);line-height:2.1;max-width:640px;margin-bottom:52px; }
+.xhs-intro strong { color:var(--navy); }
+.xhs-accounts { display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px; }
+.xhs-account { background:var(--navy);padding:36px 32px;transition:background 0.3s; }
+.xhs-account:hover { background:var(--navy-dark); }
+.xhs-account-name { font-family:'Playfair Display',serif;font-size:22px;color:var(--text-on-dark);font-weight:700;margin-bottom:4px; }
+.xhs-account-bio { font-family:'DM Mono',monospace;font-size:10px;color:var(--text-on-dark-muted);letter-spacing:0.1em;margin-bottom:28px; }
+.xhs-stat-row { display:flex;gap:28px;flex-wrap:wrap; }
+.xhs-stat { display:flex;flex-direction:column;gap:4px; }
+.xhs-stat-val { font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1; }
+.xhs-stat-key { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-on-dark-sub);text-transform:uppercase; }
+.xhs-posts { display:grid;grid-template-columns:repeat(3,1fr);gap:2px; }
+.xhs-post { background:var(--bg-white);padding:28px 30px;border:1px solid rgba(30,45,90,0.1);transition:border-color 0.3s,transform 0.2s; }
+.xhs-post:hover { border-color:var(--gold);transform:translateY(-3px); }
+.xhs-post-badge { display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;background:var(--navy);color:var(--gold-light);padding:3px 10px;margin-bottom:12px;text-transform:uppercase; }
+.xhs-post-title { font-size:14px;font-weight:600;color:var(--navy);margin-bottom:18px;line-height:1.6; }
+.xhs-post-metrics { display:flex;gap:14px;flex-wrap:wrap; }
+.xhs-metric { display:flex;align-items:center;gap:5px; }
+.xhs-metric-icon { font-size:12px; }
+.xhs-metric-val { font-family:'DM Mono',monospace;font-size:12px;color:var(--text-on-light-sub); }
+.xhs-metric-val.hi { color:var(--gold);font-weight:500; }
+
+/* EXPERIENCE */
+.experience { background:var(--bg); }
+.exp-list { display:flex;flex-direction:column;gap:2px; }
+.exp-item { border:1px solid rgba(30,45,90,0.1);background:var(--bg-white);overflow:hidden;cursor:pointer;transition:border-color 0.3s; }
+.exp-item:hover { border-color:var(--gold); }
+.exp-header { padding:28px 36px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px; }
+.exp-company { font-family:'Noto Serif SC',serif;font-size:18px;font-weight:600;color:var(--navy);margin-bottom:4px; }
+.exp-role { font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--gold); }
+.exp-right { display:flex;align-items:center;gap:16px; }
+.exp-period { font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-light-muted);letter-spacing:0.05em;white-space:nowrap; }
+.exp-toggle { width:28px;height:28px;border:1px solid rgba(30,45,90,0.2);display:flex;align-items:center;justify-content:center;color:var(--navy-light);font-size:18px;flex-shrink:0;transition:transform 0.4s,background 0.3s,color 0.3s,border-color 0.3s; }
+.exp-item.open .exp-toggle { transform:rotate(45deg);background:var(--gold);color:var(--navy-dark);border-color:var(--gold); }
+.exp-body { max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
+.exp-item.open .exp-body { max-height:800px; }
+.exp-body-inner { padding:28px 36px 32px;border-top:1px solid rgba(30,45,90,0.08); }
+.exp-point { display:grid;grid-template-columns:auto 1fr;gap:20px;margin-bottom:20px;align-items:start; }
+.exp-point:last-child { margin-bottom:0; }
+.exp-tag { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--navy);background:rgba(196,150,42,0.12);border:1px solid rgba(196,150,42,0.35);padding:4px 12px;white-space:nowrap;line-height:1.8;margin-top:1px; }
+.exp-text { font-size:13px;color:var(--text-on-light-sub);line-height:2.0; }
+
+/* PRACTICE */
+.practice { background:var(--navy); }
+.practice .section-label { color:var(--gold-light); }
+.practice .section-label::before { background:var(--gold-light); }
+.practice-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:2px; }
+.practice-card { background:rgba(240,237,232,0.05);border:1px solid rgba(196,150,42,0.15);padding:36px;transition:background 0.3s,border-color 0.3s; }
+.practice-card:hover { background:rgba(240,237,232,0.09);border-color:rgba(196,150,42,0.45); }
+.practice-org { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--gold-light);text-transform:uppercase;margin-bottom:8px; }
+.practice-role { font-family:'Playfair Display',serif;font-size:18px;color:var(--text-on-dark);font-weight:400;margin-bottom:4px; }
+.practice-period { font-family:'DM Mono',monospace;font-size:10px;color:var(--text-on-dark-muted);margin-bottom:24px; }
+.practice-points { list-style:none;display:flex;flex-direction:column;gap:14px; }
+.practice-point { font-size:13px;color:var(--text-on-dark-sub);padding-left:18px;position:relative;line-height:1.9; }
+.practice-point::before { content:'›';position:absolute;left:0;color:var(--gold);font-family:'Playfair Display',serif;font-size:16px; }
+.practice-point strong { color:var(--text-on-dark);font-weight:400; }
+
+/* CONTACT */
+.contact { background:var(--navy-dark);padding:80px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px; }
+.contact-title { font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--text-on-dark);margin-bottom:8px; }
+.contact-sub { font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-dark-muted);letter-spacing:0.12em;text-transform:uppercase; }
+.contact-right { display:flex;flex-direction:column;gap:16px; }
+.contact-item { display:flex;align-items:center;gap:16px; }
+.contact-icon { width:40px;height:40px;background:rgba(196,150,42,0.1);border:1px solid rgba(196,150,42,0.3);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:var(--gold); }
+.contact-type { font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--gold-light);text-transform:uppercase; }
+.contact-value { font-size:14px;color:var(--text-on-dark);letter-spacing:0.02em; }
+
+/* FOOTER */
+footer { background:var(--navy);padding:24px 60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,150,42,0.15); }
+.footer-text { font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-dark-sub);letter-spacing:0.1em; }
+
+/* LIGHTBOX */
+.lightbox { display:none;position:fixed;inset:0;z-index:8000;background:rgba(14,22,48,0.92);align-items:center;justify-content:center;flex-direction:column;opacity:0;transition:opacity 0.3s; }
+.lightbox img { max-width:90vw;max-height:85vh;border:1px solid rgba(196,150,42,0.3); }
+.lightbox-close { position:absolute;top:24px;right:32px;font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);background:transparent;border:1px solid rgba(196,150,42,0.4);padding:6px 16px;cursor:pointer; }
+
+/* Flip card */
+.flip-card { border-radius:8px;overflow:hidden; }
+.flip-card-inner { width:100%; }
+.flip-card-front { background:rgba(240,237,232,0.05);border:1px solid rgba(196,150,42,0.12);border-radius:8px;padding:14px 16px; }
+.flip-card-back { display:none;background:var(--navy-dark);border:1px solid rgba(196,150,42,0.25);border-radius:8px;padding:10px 16px 16px;position:relative; }
+.flip-card-back img { width:100%;height:auto;display:block;border-radius:4px;margin-top:8px; }
+.flip-close-btn { position:absolute;top:8px;right:10px;font-size:16px;color:var(--text-on-dark-muted);background:none;border:none;cursor:pointer;line-height:1;padding:2px 6px;transition:color 0.2s; }
+.flip-close-btn:hover { color:var(--gold); }
+.flip-card.flipped .flip-card-front { display:none; }
+.flip-card.flipped .flip-card-back { display:block; }
+.xhs-post-cards { display:flex;flex-direction:column;gap:10px;padding-bottom:20px; }
+.flip-card-front { position:relative; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+@media (max-width:900px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:100px 24px 60px; }
+  .section { padding:60px 24px; }
+  .about-grid { grid-template-columns:1fr;gap:40px; }
+  .xhs-accounts,.xhs-posts,.practice-grid { grid-template-columns:1fr; }
+  .photo-grid { grid-template-columns:1fr 1fr;grid-template-rows:auto; }
+  .photo-item:first-child { grid-row:auto;grid-column:1/3; }
+  .photo-item img { min-height:200px; }
+  .contact { padding:60px 24px; }
+  footer { padding:20px 24px;flex-direction:column;gap:8px;text-align:center; }
+  /* XHS: single column */
+  .xhs-accounts-new { grid-template-columns:1fr; }
+  .xhs-acc-header { padding:16px 18px; }
+  .xhs-acc-name { font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;white-space:normal; }
+  .xhs-acc-bio { white-space:normal;word-break:break-all; }
+  .acc-verify-btn { font-size:8px;padding:2px 8px; }
+  /* Experience: stack header vertically */
+  .exp-header { padding:18px 18px !important;display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:8px !important; }
+  .exp-company { font-size:15px;white-space:normal;word-break:keep-all; }
+  .exp-right { display:flex !important;flex-direction:row !important;align-items:center;justify-content:space-between;width:100%; }
+  .exp-body-inner { padding:16px 18px 20px; }
+  .exp-point { grid-template-columns:1fr;gap:6px; }
+  /* Skillmap: keep side by side on mobile - no overrides */
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="mainNav">
+  <div class="nav-name">谢冰莹</div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">作品集</a></li>
+    <li><a href="#skillmap">技能转化</a></li>
+    <li><a href="#xhs">小红书</a></li>
+    <li><a href="#experience">实习经历</a></li>
+    <li><a href="#practice">实践经历</a></li>
+    <li><a href="#contact">联系我</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">2026届春季校招</p>
+    <h1 class="hero-name">谢冰莹</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">小红书运营</span>
+      <span class="hero-tag">公众号运营</span>
+      <span class="hero-tag">海报设计</span>
+      <span class="hero-tag">会务统筹</span>
+    </div>
+    <div class="hero-contact">
+      <div class="hero-contact-item"><span class="label">✉</span> <a href="mailto:xiebingyingbh@163.com" style="color:inherit;text-decoration:none;">xiebingyingbh@163.com</a></div>
+      <div class="hero-contact-item"><span class="label">☎</span> 18059239170</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">Being</div>
+  </div>
+</section>
+
+
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title light">新媒体运营作品集</h2>
+  <div class="portfolio-tabs">
+    <div class="portfolio-tab active" onclick="switchTab(this,'tab-covers')">公众号封面</div>
+    <div class="portfolio-tab" onclick="switchTab(this,'tab-posters')">讲座海报</div>
+    <div class="portfolio-tab" onclick="switchTab(this,'tab-photos')">会务摄影</div>
+  </div>
+
+  <div class="portfolio-panel active" id="tab-covers">
+    <p class="panel-desc">学术公众号「崑崙学社」· 独立运营 · 22篇 · 累计阅读量 12,000 · 左右拖动浏览全部封面</p>
+    <div class="gallery-scroll-wrap"><div class="gallery-row">
+      <div class="gallery-item" onclick="openLightbox('公众号封面1.jpg')"><img src="公众号封面1.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>布兰代斯大法官先生</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面2.jpg')"><img src="公众号封面2.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>战时的新闻自由</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面3.jpg')"><img src="公众号封面3.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>论中国知识阶级的任务</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面4.jpg')"><img src="公众号封面4.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>强权政治即是战争</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面5.jpg')"><img src="公众号封面5.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>资本主义与世界和平</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面6.jpg')"><img src="公众号封面6.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>再访英伦</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面7.jpg')"><img src="公众号封面7.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>拉斯基政治思想的背景</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面8.jpg')"><img src="公众号封面8.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>对于中国胜利展望</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面9.jpg')"><img src="公众号封面9.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>拉斯基教授对华播讲词</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面10.jpg')"><img src="公众号封面10.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>优生学的范围</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面11.jpg')"><img src="公众号封面11.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>拉斯基的身后文章</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面12.jpg')"><img src="公众号封面12.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>我所知道的拉斯基教授</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面13.jpg')"><img src="公众号封面13.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>追记拉斯基教授</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面14.jpg')"><img src="公众号封面14.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>民主政府的前景</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面15.jpg')"><img src="公众号封面15.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>拉斯基教授从学记</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面16.jpg')"><img src="公众号封面16.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>联邦制的迟时</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面17.jpg')"><img src="公众号封面17.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>公民自由的前景</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面18.jpg')"><img src="公众号封面18.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>假如我是独裁者</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面19.jpg')"><img src="公众号封面19.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>人的权利</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面20.jpg')"><img src="公众号封面20.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>传统文明价值的过渡时代</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面21.jpg')"><img src="公众号封面21.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>拉斯基小传</span></div></div>
+      <div class="gallery-item" onclick="openLightbox('公众号封面22.jpg')"><img src="公众号封面22.jpg" alt="" loading="lazy"><div class="gallery-overlay"><span>我为什么是一位马克思主义者</span></div></div>
+    </div></div>
+  </div>
+
+  <div class="portfolio-panel" id="tab-posters">
+    <p class="panel-desc">北航法学院学术讲座 & 行政法新思沙龙系列海报（节选）· 左右滑动 </p>
+    <div class="focus-carousel-wrap">
+      <div class="focus-carousel" id="posterCarousel">
+        <div class="fc-item poster-fc" onclick="openLightbox('讲座海报1.jpg')"><img src="讲座海报1.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('讲座海报2.jpg')"><img src="讲座海报2.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('讲座海报3.jpg')"><img src="讲座海报3.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('讲座海报4.jpg')"><img src="讲座海报4.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('讲座海报5.jpg')"><img src="讲座海报5.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('沙龙海报1.jpg')"><img src="沙龙海报1.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('沙龙海报2.jpg')"><img src="沙龙海报2.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item poster-fc" onclick="openLightbox('沙龙海报3.jpg')"><img src="沙龙海报3.jpg" loading="lazy" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-panel" id="tab-photos">
+    <p class="panel-desc">北航法律思维讲堂 · 会务摄影作品（节选）· 左右滑动</p>
+    <div class="focus-carousel-wrap">
+      <div class="focus-carousel" id="photoCarousel">
+        <div class="fc-item photo-fc" onclick="openLightbox('会场照片.jpg')"><img src="会场照片.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片1.jpg')"><img src="个人照片1.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片2.jpg')"><img src="个人照片2.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片3.jpg')"><img src="个人照片3.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片4.jpg')"><img src="个人照片4.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片5.jpg')"><img src="个人照片5.jpg" loading="lazy" alt=""></div>
+        <div class="fc-item photo-fc" onclick="openLightbox('个人照片6.jpg')"><img src="个人照片6.jpg" loading="lazy" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XHS -->
+<section class="section xhs" id="xhs">
+  <div class="section-label">Social Media</div>
+  <h2 class="section-title">小红书运营数据</h2>
+  <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-on-light-muted);letter-spacing:0.1em;margin-top:-40px;margin-bottom:36px;">点击账号名称展开 · 查看详细数据</p>
+  <div class="xhs-accounts-new">
+
+    <div class="xhs-acc xhs-acc-flip-wrap" id="acc-being">
+      <div class="xhs-acc-flipper" id="flipper-being">
+        <div class="xhs-acc-flip-front">
+          <div class="xhs-acc-header" onclick="toggleXhs('acc-being')">
+            <div>
+              <div class="xhs-acc-name" style="display:flex;align-items:center;gap:10px;">Being <button class="acc-verify-btn" onclick="event.stopPropagation();flipAccCard('being')">账号截图 ◈</button></div>
+              <div class="xhs-acc-bio">个人成长感悟 · 675粉丝 · 2.1万获赞收藏</div>
+              <div class="xhs-acc-bio" style="margin-top:4px;color:var(--text-on-dark-muted);">小红书号：392673769</div>
+            </div>
+            <div class="xhs-acc-toggle">+</div>
+          </div>
+          <div class="xhs-acc-body"><div class="xhs-acc-inner">
+        <div class="xhs-post-cards">
+          <div class="flip-card" id="fc-being-1">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">导师骂人真的很有水平</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">95,370</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">12,263</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-being-1')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-being-1')">↩</button>
+                <img src="小红书号1-数据1.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" id="fc-being-2">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">宝宝，其实你一直都有一种不安感</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">14,433</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">3,698</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-being-2')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-being-2')">↩</button>
+                <img src="小红书号1-数据2.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" id="fc-being-3">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">这是躲在我短发下三年的耳机兼mp3</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">31,291</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">3,754</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-being-3')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-being-3')">↩</button>
+                <img src="小红书号1-数据3.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+        </div>
+          </div></div>
+        </div>
+        <div class="xhs-acc-flip-back">
+          <img src="小红书号1.png" alt="Being 账号信息">
+          <div class="xhs-acc-flip-back-bar">
+            <button class="xhs-acc-flip-back-btn" onclick="flipAccCard('being')">↩</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xhs-acc xhs-acc-flip-wrap" id="acc-yituan">
+      <div class="xhs-acc-flipper" id="flipper-yituan">
+        <div class="xhs-acc-flip-front">
+          <div class="xhs-acc-header" onclick="toggleXhs('acc-yituan')">
+            <div>
+              <div class="xhs-acc-name" style="display:flex;align-items:center;gap:10px;">一团浆糊 <button class="acc-verify-btn" onclick="event.stopPropagation();flipAccCard('yituan')">账号截图 ◈</button></div>
+              <div class="xhs-acc-bio">读研经验分享 · 63粉丝 · 2.9万获赞收藏</div>
+              <div class="xhs-acc-bio" style="margin-top:4px;color:var(--text-on-dark-muted);">小红书号：115374505</div>
+            </div>
+            <div class="xhs-acc-toggle">+</div>
+          </div>
+          <div class="xhs-acc-body"><div class="xhs-acc-inner">
+        <div class="xhs-post-cards">
+          <div class="flip-card" id="fc-yt-1">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">研究生你记住了</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">287,093</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">28,579</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-yt-1')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-yt-1')">↩</button>
+                <img src="小红书号2-数据2.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" id="fc-yt-2">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">不会约时间的研究生看过来</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">16,991</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">251</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-yt-2')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-yt-2')">↩</button>
+                <img src="小红书号2-数据1.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+        </div>
+          </div></div>
+        </div>
+        <div class="xhs-acc-flip-back">
+          <img src="小红书号2.png" alt="一团浆糊 账号信息">
+          <div class="xhs-acc-flip-back-bar">
+            <button class="xhs-acc-flip-back-btn" onclick="flipAccCard('yituan')">↩</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xhs-acc" id="acc-friend">
+      <div class="xhs-acc-header" onclick="toggleXhs('acc-friend')">
+        <div><div class="xhs-acc-name">协助发布</div><div class="xhs-acc-bio">朋友账号 · 单条内容</div></div>
+        <div class="xhs-acc-toggle">+</div>
+      </div>
+      <div class="xhs-acc-body"><div class="xhs-acc-inner">
+        <div class="xhs-post-cards">
+          <div class="flip-card" id="fc-friend-1">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="xhs-post-card-title">米哈游哑巴不许做游戏</div>
+                <div class="xhs-post-card-metrics">
+                  <div class="xhs-m"><div class="xhs-m-val">42,519</div><div class="xhs-m-key">👁 浏览</div></div>
+                  <div class="xhs-m"><div class="xhs-m-val">2,068</div><div class="xhs-m-key">⭐ 获赞收藏</div></div>
+                  <button class="xhs-src-btn" onclick="event.stopPropagation();flipCard('fc-friend-1')">查看数据来源</button>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <button class="flip-close-btn" onclick="event.stopPropagation();flipCard('fc-friend-1')">↩</button>
+                <img src="小红书号3-单条数据.png" alt="数据来源">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILL MAP -->
+<section class="section skillmap" id="skillmap">
+  <div class="section-label">Skill Transfer</div>
+  <h2 class="section-title">法学训练 → 运营能力</h2>
+  <div class="skillmap-grid">
+    <div class="skillmap-col-header"><span>法学训练</span><span class="hdr-mid"></span><span>运营能力</span></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">案例分析</div><div class="skill-l-sub">提炼核心争议点</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">选题判断</div><div class="skill-r-sub">抓住用户关注点</div></div></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">法律文书写作</div><div class="skill-l-sub">严谨、有说服力的表达</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">内容写作</div><div class="skill-r-sub">逻辑清晰、打动用户</div></div></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">条文解析</div><div class="skill-l-sub">结构化拆解复杂信息</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">内容框架设计</div><div class="skill-r-sub">把复杂信息变成易读内容</div></div></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">调研报告撰写</div><div class="skill-l-sub">系统整合与信息输出</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">行业洞察</div><div class="skill-r-sub">选题策划与数据分析</div></div></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">合规审查</div><div class="skill-l-sub">熟悉规则与边界</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">平台运营</div><div class="skill-r-sub">理解推荐机制与风控规则</div></div></div>
+    <div class="skillmap-row"><div class="skill-l"><div class="skill-l-title">SOP / 流程文书</div><div class="skill-l-sub">标准化流程设计</div></div><div class="skillmap-mid-cell"><div class="skillmap-arrow">→</div></div><div class="skill-r"><div class="skill-r-title">运营标准化</div><div class="skill-r-sub">建立可复用的内容生产流程</div></div></div>
+    <div style="height:60px;"></div>
+  </div>
+
+<!-- EXPERIENCE -->
+<section class="section experience" id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">实习经历</h2>
+  <div class="exp-list">
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-header"><div><div class="exp-company">汇海银河（北京）科技有限公司</div><div class="exp-role">品牌法务与运营实习生</div></div><div class="exp-right"><div class="exp-period">2025.03 — 2025.05</div><div class="exp-toggle">+</div></div></div>
+      <div class="exp-body"><div class="exp-body-inner">
+        <div class="exp-point"><span class="exp-tag">内容运营</span><p class="exp-text">独立负责品牌小红书、抖音多账号内容运营全流程，涵盖选题策划、图文/短视频制作发布及每周数据统计复盘，实习期累计发布内容 200+ 条；主动分析数据，识别出打假科普类内容互动率显著优于产品宣传类，据此调整选题方向，推动内容从单向宣传转向用户视角叙事。</p></div>
+        <div class="exp-point"><span class="exp-tag">侵权监控</span><p class="exp-text">持续监控各平台侵权应用动态，撰写侵权调查报告，将案件进度汇总至跟踪表中进行统一管理；向各平台发送投诉函，推动侵权 App 下架处理。</p></div>
+      </div></div>
+    </div>
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-header"><div><div class="exp-company">昆仑天工科技有限公司</div><div class="exp-role">法务部实习生</div></div><div class="exp-right"><div class="exp-period">2023.10 — 2024.03</div><div class="exp-toggle">+</div></div></div>
+      <div class="exp-body"><div class="exp-body-inner">
+        <div class="exp-point"><span class="exp-tag">行业调研</span><p class="exp-text">持续追踪 AI 音乐、AI 绘画、游戏等新兴领域动态，独立撰写近 20 份行业调研报告，定期汇总行业资讯并结构化输出，为业务决策提供信息支持。</p></div>
+        <div class="exp-point"><span class="exp-tag">合同流程</span><p class="exp-text">负责 300 余份合同归档整理与盖章，对接业务、财务、人事等各部门，协助统计合同台账。</p></div>
+        <div class="exp-point"><span class="exp-tag">合规支持</span><p class="exp-text">协助维护集团 10 余家海内外子公司治理，支持各子公司合规管理、审核公司决议等法律文件。</p></div>
+      </div></div>
+    </div>
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-header"><div><div class="exp-company">北大英华科技有限公司</div><div class="exp-role">产品中心实习生</div></div><div class="exp-right"><div class="exp-period">2023.07 — 2023.09</div><div class="exp-toggle">+</div></div></div>
+      <div class="exp-body"><div class="exp-body-inner">
+        <div class="exp-point"><span class="exp-tag">法规梳理</span><p class="exp-text">对 40 余部法律法规中的行政事项进行系统梳理，逐条拆分违法行为构成要件，关联对应的处罚依据与法律后果，建立「违法行为—法律责任」结构化对应关系。</p></div>
+        <div class="exp-point"><span class="exp-tag">数据标注</span><p class="exp-text">依据统一字段规范，在公司数据库系统中对行政领域法律法规进行逐条标注录入，形成可供大数据模型训练使用的结构化数据集。</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="section practice" id="practice">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title light">实践经历</h2>
+  <div class="practice-grid">
+    <div class="practice-card"><div class="practice-org">北航法学院宪法学与行政法学中心</div><div class="practice-role">科研助理</div><div class="practice-period">2022.09 — 2023.07</div><ul class="practice-points"><li class="practice-point"><strong>会务宣传与内容产出：</strong>负责学术讲座宣传全流程，包括设计海报、发布推送、会中拍摄录音，以及会后整理录音材料、撰写会议综述与宣传推送稿；大型会议另负责设计打印宣传单及会议手册。</li><li class="practice-point"><strong>会务流程统筹与现场执行：</strong>负责会前联络主讲老师及外校参会者、收集身份信息并协调入校手续，统筹餐饮安排；会中担任主持人，组织嘉宾发言、引导同学提问；会后办理费用报销。</li></ul></div>
+    <div class="practice-card"><div class="practice-org">中央网信办</div><div class="practice-role">《网络执法效能综合评价》课题组成员</div><div class="practice-period">2023.06 — 2024.11</div><ul class="practice-points"><li class="practice-point"><strong>标准化手册编写：</strong>独立编写标准化执法手册，涵盖执法事项清单、流程图及文书模板，手册共 12 万余字。</li><li class="practice-point"><strong>专题研究报告撰写：</strong>独立撰写行政管辖权问题研究报告 1 份（近 2 万字），协助进行四化问题研究。</li></ul></div>
+    <div class="practice-card"><div class="practice-org">中央网信办、西城区司法局</div><div class="practice-role">普法案例手册主要编写者</div><div class="practice-period">2023.06 — 2023.08</div><ul class="practice-points"><li class="practice-point"><strong>普法案例编写：</strong>累计检索改编典型案例 60 余个，梳理案件事实与裁判逻辑，运用相关法律知识进行深度分析；编写成果已印刷成册并投入普法工作使用。</li></ul></div>
+    <div class="practice-card"><div class="practice-org">北航 · 第三十一届冯如杯竞赛</div><div class="practice-role">哲社类一等奖第一名（1/137）· 一作</div><div class="practice-period">2021.03 — 2021.05</div><ul class="practice-points"><li class="practice-point"><strong>实证调研与竞赛成果：</strong>基于 216 份有效问卷撰写调研报告（1.7 万字），并完成相关学术论文《高校教育大数据中的信息权益问题——以"学生画像"中的法益平衡为例》（一作，1.1 万字）；项目历经院级校级层层筛选，斩获校级哲社类一等奖第一名（1/137）。</li></ul></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="contact-title">期待加入</div>
+    <div class="contact-sub">2026届春季校招 · 北京</div>
+  </div>
+  <div class="contact-right">
+    <div class="contact-item"><div class="contact-icon">✉</div><div><div class="contact-type">Email</div><div class="contact-value"><a href="mailto:xiebingyingbh@163.com" style="color:inherit;text-decoration:none;">xiebingyingbh@163.com</a></div></div></div>
+    <div class="contact-item"><div class="contact-icon">☎</div><div><div class="contact-type">Phone</div><div class="contact-value">18059239170</div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2026 谢冰莹</div>
+  <div class="footer-text">Portfolio · Being</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="event.stopPropagation();closeLightbox()">↩</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="event.stopPropagation();closeLightbox()">↩</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.portfolio-tab,.exp-item,.gallery-item,.fc-item,.xhs-acc-header,.xhs-post-card,.practice-card,.skill-l,.skill-r').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='#E0B84A';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='#C4962A';});
+});
+window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.section').forEach(s=>io.observe(s));
+function toggleExp(el){const o=el.classList.contains('open');document.querySelectorAll('.exp-item.open').forEach(i=>i.classList.remove('open'));if(!o)el.classList.add('open');}
+function switchTab(btn,id){
+  document.querySelectorAll('.portfolio-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.portfolio-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  if(id==='tab-posters') setTimeout(()=>initCarousel('posterCarousel'),50);
+  if(id==='tab-photos') setTimeout(()=>initCarousel('photoCarousel'),50);
+}
+function initCarousel(id){
+  const c=document.getElementById(id);
+  if(!c||c._init) return;
+  c._init=true;
+  c.style.padding='28px calc(50% - 130px)';
+  function update(){
+    const cw=c.offsetWidth,cl=c.scrollLeft,center=cl+cw/2;
+    c.querySelectorAll('.fc-item').forEach(item=>{
+      const ic=item.offsetLeft+item.offsetWidth/2;
+      const dist=Math.abs(center-ic);
+      const ratio=Math.max(0,1-dist/(cw*0.55));
+      item.style.transform=`scale(${0.78+ratio*0.28})`;
+      item.style.opacity=0.45+ratio*0.55;
+      item.style.borderColor=ratio>0.7?'#C4962A':'rgba(196,150,42,0.15)';
+    });
+  }
+  c.addEventListener('scroll',update,{passive:true});
+  setTimeout(update,100);
+  let down=false,sx=0,ss=0;
+  c.addEventListener('mousedown',e=>{down=true;sx=e.pageX-c.offsetLeft;ss=c.scrollLeft;c.style.cursor='grabbing';});
+  c.addEventListener('mouseleave',()=>{down=false;c.style.cursor='grab';});
+  c.addEventListener('mouseup',()=>{down=false;c.style.cursor='grab';});
+  c.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();c.scrollLeft=ss-(e.pageX-c.offsetLeft-sx);});
+}
+function toggleXhs(id){
+  const el=document.getElementById(id);
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.xhs-acc.open').forEach(a=>a.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+function flipAccCard(id){
+  const flipper=document.getElementById('flipper-'+id);
+  const acc=flipper.closest('.xhs-acc');
+  const isFlipped=flipper.classList.contains('flipped');
+  if(!isFlipped){
+    acc.classList.remove('open');
+    setTimeout(()=>{ flipper.classList.add('flipped'); },350);
+  } else {
+    flipper.classList.remove('flipped');
+  }
+}
+function flipCard(id){
+  const card=document.getElementById(id);
+  const front=card.querySelector('.flip-card-front');
+  const back=card.querySelector('.flip-card-back');
+  if(back.style.display==='block'){
+    back.style.display='none';
+    front.style.display='block';
+  } else {
+    front.style.display='none';
+    back.style.display='block';
+  }
+}
+function openLightbox(src){
+  const lb=document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src=src;
+  lb.style.display='flex';
+  setTimeout(()=>lb.style.opacity='1',10);
+}
+function closeLightbox(){
+  const lb=document.getElementById('lightbox');
+  lb.style.opacity='0';
+  setTimeout(()=>{ lb.style.display='none'; },300);
+}
+</script>
+</body>
+</html>
